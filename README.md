@@ -10,8 +10,9 @@ track publication status in the [release checklist](docs/release-checklist.md).
 New here? Follow [setup](docs/getting-started.md), the [three-minute demo](docs/demo.md),
 then [three scenario recipes](docs/scenario-recipes.md). See [configuration](docs/configuration.md)
 for ready-to-copy settings, access controls and independent sessions, or
-[CLI control and AI agents](docs/ai-agents.md) for headless automation and the bundled
-Claude Code, Codex and Google (Gemini CLI / Antigravity) skill.
+[CLI control and AI agents](docs/ai-agents.md) for headless automation, the
+stdio MCP server (`hls-dash-live-sim-mcp` / `hls-dash-live-sim mcp`), and the
+bundled Claude Code, Codex and Google (Gemini CLI / Antigravity) skill.
 
 ## License
 

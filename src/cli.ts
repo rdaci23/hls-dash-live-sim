@@ -38,6 +38,7 @@ import {
   installAgentSkill,
   type AgentSkillTarget,
 } from "./support-tools/agent-skill.js";
+import { startMcpStdioServer } from "./mcp.js";
 import type { FaultMode } from "./support-tools/live-stream-fault-config.js";
 
 function packageVersion(): string {
@@ -851,6 +852,14 @@ const program = yargs(hideBin(process.argv))
       } else {
         console.info(`Installed hls-dash-live-sim skill (${args.install}):\n` + written.map(f => `  ${f}`).join("\n"));
       }
+    },
+  )
+  .command(
+    "mcp",
+    "Start the Model Context Protocol (MCP) stdio server for AI agents",
+    (builder) => builder,
+    () => {
+      startMcpStdioServer();
     },
   )
   .command(
