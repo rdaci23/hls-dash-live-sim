@@ -68,3 +68,13 @@ export {
   type DiagnosticFields,
   type DiagnosticFault,
 } from "./support-tools/session-diagnostics.js";
+
+export {
+  MCP_TOOLS,
+  createMcpServer,
+  startMcpStdioServer,
+  type JsonRpcRequest,
+  type McpToolAnnotations,
+  type McpToolDefinition,
+  type McpServerInstance,
+} from "./mcp.js";

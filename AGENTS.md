@@ -23,7 +23,8 @@ If you are using an AI agent in an **external player repository** to test playba
 
 ## 2. Codebase Map
 
-- `src/cli.ts` — CLI entrypoint (`livesim`, `control` / `session`, `skill`, `fault-control`, `certs`, templates).
+- `src/cli.ts` — CLI entrypoint (`livesim`, `control` / `session`, `skill`, `mcp`, `fault-control`, `certs`, templates).
+- `src/mcp.ts` — Zero-dependency stdio MCP server (`hls-dash-live-sim-mcp` / `hls-dash-live-sim mcp`) exposing 12 annotated simulator control and lifecycle tools.
 - `src/index.ts` — Programmatic CommonJS/TypeScript package entrypoint (`dist/index.js`).
 - `src/support-tools/hls-sim-runner.ts` & `cmaf-hls.ts` & `live-hls.ts` — Generated HLS (fMP4 ladder default in CLI; MPEG-TS option; LL-HLS parts/preload/delta) and HLS origin proxy.
 - `src/support-tools/dash-sim-runner.ts` & `dash-fault-proxy.ts` — Pinned `livesim2` Docker runner and Node DASH fault/scenario proxy.

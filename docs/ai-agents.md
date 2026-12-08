@@ -149,10 +149,36 @@ For strict optimistic concurrency across multi-step scripts, mutations also acce
 
 ## Programmatic Node.js API
 
-In addition to the CLI, `hls-dash-live-sim` exports its server runners and `SessionControlClient` from the package root (`dist/index.js` / `dist/index.d.ts`):
+In addition to the CLI, `hls-dash-live-sim` exports its server runners, `SessionControlClient`, and MCP server helpers from the package root (`dist/index.js` / `dist/index.d.ts`):
 
 ```js
-const { startHlsim, SessionControlClient } = require("hls-dash-live-sim");
+const { startHlsim, SessionControlClient, createMcpServer } = require("hls-dash-live-sim");
 ```
 
 Note that `startHlsim()` keeps MPEG-TS as its library default for backward compatibility unless `segmentFormat: "fmp4"` is passed; the CLI `livesim` command defaults to the fMP4 ladder ([generated streams](generated-streams.md)).
+
+## Model Context Protocol (MCP) Server
+
+`hls-dash-live-sim` includes a zero-dependency stdio MCP server (`hls-dash-live-sim-mcp` or `hls-dash-live-sim mcp`) for MCP clients such as Claude Desktop, Claude Code, OpenAI Codex, Cursor, and Google Antigravity.
+
+```json
+{
+  "mcpServers": {
+    "hls-dash-live-sim": {
+      "command": "npx",
+      "args": ["-y", "--package=hls-dash-live-sim", "hls-dash-live-sim-mcp"]
+    }
+  }
+}
+```
+
+Or from a source checkout after `npm run build`: `npm run mcp` (or `node dist/cli.js mcp`).
+
+### Available MCP Tools (12)
+
+- **Templates & lifecycle:** `list_manifest_templates`, `start_simulator` (loopback `127.0.0.1`, ephemeral in-memory control token never exposed in responses, Node-only HLS or DASH `tracks` fixture), `stop_simulator` (stops only simulators owned by the MCP session; owned simulators are also cleaned up automatically when `stdin` closes or on `SIGINT`/`SIGTERM`).
+- **Inert inspection:** `get_session_status`, `list_session_catalog`, `preview_manifest`, `get_session_diagnostics` (bounded, redacted JSONL records plus optional session-control evidence).
+- **Manual faults:** `apply_manual_faults`, `inject_fault`, `clear_manual_faults`.
+- **Deterministic scenarios:** `run_scenario`, `stop_scenario`.
+
+Every tool declares MCP `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and preserves the boundary that simulator HTTP/transport outcomes are separate from player playback recovery.

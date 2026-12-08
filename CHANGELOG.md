@@ -5,6 +5,11 @@ describe the simulator; recorded player results apply only to their tested scope
 
 ## Unreleased
 
+### Added
+
+- Zero-dependency Model Context Protocol (MCP) stdio server (`hls-dash-live-sim-mcp` binary and `hls-dash-live-sim mcp` subcommand) exposing 12 annotated tools (`list_manifest_templates`, `start_simulator`, `stop_simulator`, `get_session_status`, `list_session_catalog`, `preview_manifest`, `apply_manual_faults`, `inject_fault`, `clear_manual_faults`, `run_scenario`, `stop_scenario`, `get_session_diagnostics`) with loopback-only owned simulator lifecycle cleanup and secret redaction ([CLI and AI agents](docs/ai-agents.md#model-context-protocol-mcp-server)).
+- Programmatic MCP exports (`MCP_TOOLS`, `createMcpServer`, `startMcpStdioServer`) from the package entrypoint (`dist/index.js` / `dist/index.d.ts`).
+
 ## 0.5.0 — 2026-11-23
 
 Headless CLI session controls (`control` / `session`), redacted `--session-file`

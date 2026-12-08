@@ -7,7 +7,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "hls-dash-live-sim": "dist/cli.js"
+    "hls-dash-live-sim": "dist/cli.js",
+    "hls-dash-live-sim-mcp": "dist/mcp.js"
   },
   "engines": {
     "node": ">=22"
@@ -27,6 +28,7 @@
     "fault-control": "node dist/cli.js fault-control",
     "control": "node dist/cli.js control",
     "skill": "node dist/cli.js skill",
+    "mcp": "node dist/mcp.js",
     "test": "npm run build && node --test test/*.test.cjs",
     "test:docker": "npm run build && node scripts/run-docker-tests.cjs",
     "fixtures": "node scripts/generate-fixtures.cjs && node scripts/generate-dash-abr.cjs",
